@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>City Times & Mobiles | Nuzividu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Rajdhani:wght@300;400;600;700&family=Noto+Sans+Telugu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0d0d0d;
+    --paper: #faf6ef;
+    --saffron: #e8862a;
+    --saffron-deep: #c4631a;
+    --saffron-pale: #fdebd7;
+    --teal: #1a7a6e;
+    --gold: #b8922a;
+    --grey: #6b6b6b;
+    --light: #f0ebe2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 9999; opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(13,13,13,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,134,42,0.25);
+  }
+  .nav-logo { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo .en {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--saffron); letter-spacing: 0.04em;
+  }
+  .nav-logo .te {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-top: 2px;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: rgba(255,255,255,0.7);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--saffron); }
+  .nav-cta {
+    background: var(--saffron); color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 0.5rem 1.2rem; border-radius: 2px; transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--saffron-deep); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(45deg, rgba(232,134,42,0.04) 0px, rgba(232,134,42,0.04) 1px, transparent 1px, transparent 60px),
+      repeating-linear-gradient(-45deg, rgba(26,122,110,0.04) 0px, rgba(26,122,110,0.04) 1px, transparent 1px, transparent 60px);
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--saffron);
+    margin-bottom: 1.2rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--saffron); }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    font-weight: 700; line-height: 1.05; color: #fff; margin-bottom: 0.3rem;
+  }
+  .hero-title span { color: var(--saffron); }
+  .hero-telugu {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    font-size: 1.3rem; color: rgba(255,255,255,0.35);
+    margin-bottom: 1.8rem;
+  }
+  .hero-desc {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6); line-height: 1.7;
+    max-width: 420px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2rem; border-radius: 2px; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--saffron-deep); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.75);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.9rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    padding: 0.85rem 2rem; border-radius: 2px; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  .hero-right {
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 2; padding: 6rem 3rem;
+  }
+  .hero-visual { position: relative; width: 100%; max-width: 460px; }
+  .hero-badge {
+    position: absolute; top: -20px; right: -20px;
+    width: 90px; height: 90px;
+    background: var(--saffron); border-radius: 50%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    animation: spinSlow 12s linear infinite;
+  }
+  .hero-badge .stars { font-size: 0.6rem; color: #fff; letter-spacing: 2px; }
+  .hero-badge .rating { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 700; color: #fff; line-height: 1; }
+  .hero-badge .label { font-size: 0.45rem; color: rgba(255,255,255,0.8); letter-spacing: 0.1em; text-transform: uppercase; }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+  .product-grid-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .p-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px; padding: 1.5rem 1.2rem;
+    display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    transition: all 0.3s; cursor: default;
+  }
+  .p-card:hover { background: rgba(232,134,42,0.1); border-color: rgba(232,134,42,0.4); transform: translateY(-4px); }
+  .p-card .icon { font-size: 2.4rem; }
+  .p-card .label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.7); text-align: center; }
+
+  /* MARQUEE */
+  .marquee-bar { background: var(--saffron); padding: 0.7rem 0; overflow: hidden; }
+  .marquee-track { display: flex; gap: 3rem; white-space: nowrap; animation: marquee 22s linear infinite; }
+  .marquee-item {
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.15em;
+    text-transform: uppercase; color: #fff; flex-shrink: 0;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .marquee-item::after { content: '✦'; opacity: 0.6; }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* SECTIONS */
+  section { padding: 6rem 5rem; }
+  .section-header { margin-bottom: 3.5rem; }
+  .section-eyebrow {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--saffron);
+    display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem;
+  }
+  .section-eyebrow::before { content: ''; display: block; width: 24px; height: 1px; background: var(--saffron); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 700; line-height: 1.1; color: var(--ink);
+  }
+  .section-title em { font-style: italic; color: var(--saffron); }
+
+  /* PRODUCTS */
+  #products { background: var(--paper); }
+  .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+  .product-card {
+    background: #fff; border: 1px solid rgba(0,0,0,0.07);
+    border-radius: 4px; overflow: hidden; transition: all 0.3s; position: relative;
+  }
+  .product-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.12); border-color: rgba(232,134,42,0.3); }
+  .product-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; position: relative; overflow: hidden;
+  }
+  .product-img.orange { background: linear-gradient(135deg, #fdebd7, #f5c89a); }
+  .product-img.teal   { background: linear-gradient(135deg, #d0f0ec, #8fd5ce); }
+  .product-img.blue   { background: linear-gradient(135deg, #d6e8f7, #93c5e8); }
+  .product-img.purple { background: linear-gradient(135deg, #e8d6f7, #c093e8); }
+  .product-img.green  { background: linear-gradient(135deg, #d6f7d6, #93e893); }
+  .product-img.red    { background: linear-gradient(135deg, #f7d6d6, #e89393); }
+  .product-tag {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--saffron); color: #fff;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 3px 8px; border-radius: 2px; z-index: 1;
+  }
+  .product-body { padding: 1.3rem; }
+  .product-category { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.4rem; }
+  .product-name { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 700; color: var(--ink); margin-bottom: 0.4rem; line-height: 1.2; }
+  .product-desc { font-size: 0.85rem; color: var(--grey); line-height: 1.5; }
+
+  /* WHY US */
+  #why { background: var(--ink); }
+  #why .section-title { color: #fff; }
+  #why .section-title em { color: var(--saffron); }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
+  .feature-card { padding: 2rem 1.5rem; border: 1px solid rgba(255,255,255,0.08); border-radius: 4px; transition: all 0.3s; }
+  .feature-card:hover { border-color: var(--saffron); background: rgba(232,134,42,0.06); transform: translateY(-4px); }
+  .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .feature-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 700; color: #fff; margin-bottom: 0.5rem; }
+  .feature-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+
+  /* REVIEWS */
+  #reviews { background: var(--light); }
+  .rating-summary {
+    background: var(--ink); border-radius: 4px;
+    padding: 2.5rem; display: flex; align-items: center; gap: 3rem; margin-bottom: 2rem;
+  }
+  .big-rating { font-family: 'Cormorant Garamond', serif; font-size: 5rem; font-weight: 700; color: var(--saffron); line-height: 1; }
+  .rating-info { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+  .rating-info .stars { color: var(--gold); font-size: 1.2rem; display: block; margin-bottom: 0.3rem; }
+  .reviews-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .review-card {
+    background: #fff; border-radius: 4px; padding: 2rem;
+    position: relative; border-left: 3px solid var(--saffron); transition: box-shadow 0.3s;
+  }
+  .review-card:hover { box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+  .review-quote { font-family: 'Cormorant Garamond', serif; font-size: 4rem; line-height: 0.5; color: var(--saffron); opacity: 0.3; position: absolute; top: 1rem; right: 1.5rem; }
+  .review-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .review-text { font-size: 1rem; line-height: 1.65; color: var(--ink); margin-bottom: 1.2rem; font-style: italic; }
+  .review-author { font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--saffron); }
+  .review-date { font-size: 0.72rem; color: var(--grey); margin-top: 2px; }
+
+  /* CONTACT */
+  #contact { background: var(--paper); }
+  .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; margin-top: 2rem; }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .info-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .info-icon { width: 44px; height: 44px; flex-shrink: 0; background: var(--saffron-pale); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+  .info-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--saffron); margin-bottom: 0.25rem; }
+  .info-value { font-size: 0.95rem; color: var(--ink); line-height: 1.5; }
+  .info-value a { color: var(--ink); text-decoration: none; }
+  .info-value a:hover { color: var(--saffron); }
+  .map-placeholder {
+    background: linear-gradient(135deg, #1a7a6e, #0d0d0d);
+    border-radius: 4px; height: 300px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.8rem; text-align: center; padding: 2rem; position: relative; overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: ''; position: absolute; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .map-icon { font-size: 3rem; }
+  .map-text { font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; color: rgba(255,255,255,0.8); }
+  .map-address { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.5; }
+  .map-btn { margin-top: 0.5rem; background: var(--saffron); color: #fff; font-family: 'Rajdhani', sans-serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.6rem 1.5rem; border-radius: 2px; transition: background 0.2s; display: inline-block; }
+  .map-btn:hover { background: var(--saffron-deep); }
+
+  /* FOOTER */
+  footer {
+    background: #060606; color: rgba(255,255,255,0.4);
+    padding: 3rem 5rem;
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(232,134,42,0.15);
+  }
+  .footer-brand .en { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--saffron); }
+  .footer-brand .te { font-family: 'Noto Sans Telugu', sans-serif; font-size: 0.72rem; color: rgba(255,255,255,0.3); margin-top: 2px; }
+  .footer-copy { font-size: 0.78rem; }
+  .footer-phone { font-size: 0.85rem; color: var(--saffron); font-weight: 600; }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 7rem 2rem 2rem; }
+    .hero-right { display: none; }
+    .contact-layout { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 2rem; }
+    .rating-summary { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    <span class="en">City Times & Mobiles</span>
+    <span class="te">సిటీ టైమ్స్ & మొబైల్</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="tel:08978422629" class="nav-cta">📞 Call Now</a>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-left">
+    <div class="hero-eyebrow">Nuzividu's Trusted Shop</div>
+    <h1 class="hero-title">City Times<br><span>&amp; Mobiles</span></h1>
+    <p class="hero-telugu">సిటీ టైమ్స్ & మొబైల్</p>
+    <p class="hero-desc">Your one-stop destination for the latest mobiles, premium luggage, trollies, suitcases, and powerful home electronics — all under one roof in Nuzividu.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products</a>
+      <a href="#contact" class="btn-outline">Get Directions</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-badge">
+        <span class="stars">★★★★★</span>
+        <span class="rating">5.0</span>
+        <span class="label">Rating</span>
+      </div>
+      <div class="product-grid-hero">
+        <div class="p-card"><span class="icon">📱</span><span class="label">Mobiles</span></div>
+        <div class="p-card"><span class="icon">🧳</span><span class="label">Suitcases</span></div>
+        <div class="p-card"><span class="icon">🎵</span><span class="label">Home Theatre</span></div>
+        <div class="p-card"><span class="icon">🛄</span><span class="label">Trollies</span></div>
+        <div class="p-card"><span class="icon">💼</span><span class="label">Luggage Bags</span></div>
+        <div class="p-card"><span class="icon">📺</span><span class="label">Electronics</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">📱 Latest Mobiles</span>
+    <span class="marquee-item">🧳 Premium Suitcases</span>
+    <span class="marquee-item">🛄 Travel Trollies</span>
+    <span class="marquee-item">💼 Luggage Bags</span>
+    <span class="marquee-item">🎵 Home Theatre Systems</span>
+    <span class="marquee-item">📺 Electronic Items</span>
+    <span class="marquee-item">⚡ Custom Orders in 4 Days</span>
+    <span class="marquee-item">📱 Latest Mobiles</span>
+    <span class="marquee-item">🧳 Premium Suitcases</span>
+    <span class="marquee-item">🛄 Travel Trollies</span>
+    <span class="marquee-item">💼 Luggage Bags</span>
+    <span class="marquee-item">🎵 Home Theatre Systems</span>
+    <span class="marquee-item">📺 Electronic Items</span>
+    <span class="marquee-item">⚡ Custom Orders in 4 Days</span>
+  </div>
+</div>
+
+<section id="products">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">What We Offer</p>
+    <h2 class="section-title">Our <em>Products</em></h2>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img orange">
+        <span class="product-tag">Popular</span>📱
+      </div>
+      <div class="product-body">
+        <p class="product-category">Mobiles</p>
+        <h3 class="product-name">Smartphones</h3>
+        <p class="product-desc">Latest models from top brands. Don't see your model in stock? We'll source it within 4 days.</p>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img teal">🧳</div>
+      <div class="product-body">
+        <p class="product-category">Travel</p>
+        <h3 class="product-name">Suitcases</h3>
+        <p class="product-desc">Durable hard and soft shell suitcases in all sizes — perfect for business trips and family vacations.</p>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img blue">
+        <span class="product-tag">New</span>🛄
+      </div>
+      <div class="product-body">
+        <p class="product-category">Travel</p>
+        <h3 class="product-name">Trollies</h3>
+        <p class="product-desc">Smooth-wheeled trolley bags for effortless travel. Lightweight yet sturdy construction.</p>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img purple">💼</div>
+      <div class="product-body">
+        <p class="product-category">Travel</p>
+        <h3 class="product-name">Luggage Bags</h3>
+        <p class="product-desc">Backpacks, duffel bags, and travel bags designed for every kind of journey.</p>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img green">
+        <span class="product-tag">Best Seller</span>🎵
+      </div>
+      <div class="product-body">
+        <p class="product-category">Electronics</p>
+        <h3 class="product-name">Home Theatre</h3>
+        <p class="product-desc">Immersive surround sound systems for your living room. Cinema-quality audio at home.</p>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img red">📺</div>
+      <div class="product-body">
+        <p class="product-category">Electronics</p>
+        <h3 class="product-name">Electronic Items</h3>
+        <p class="product-desc">Speakers, headphones, gadgets, and more electronic accessories for every need.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">Why Choose Us</p>
+    <h2 class="section-title">Trusted by <em>Nuzividu</em></h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card fade-up">
+      <div class="feature-icon">⚡</div>
+      <h3 class="feature-title">4-Day Sourcing</h3>
+      <p class="feature-desc">Can't find your model in store? We'll source any mobile within just 4 days — no waiting weeks.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🏆</div>
+      <h3 class="feature-title">5-Star Rated</h3>
+      <p class="feature-desc">Proudly holding a perfect 5.0 rating from our happy customers in Nuzividu.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">🤝</div>
+      <h3 class="feature-title">Genuine Products</h3>
+      <p class="feature-desc">Every product we sell is authentic and sourced from verified suppliers and brands.</p>
+    </div>
+    <div class="feature-card fade-up">
+      <div class="feature-icon">📦</div>
+      <h3 class="feature-title">Wide Selection</h3>
+      <p class="feature-desc">From the latest smartphones to travel essentials and home electronics — all in one place.</p>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">Customer Reviews</p>
+    <h2 class="section-title">What People <em>Say</em></h2>
+  </div>
+  <div class="rating-summary fade-up">
+    <div class="big-rating">5.0</div>
+    <div class="rating-info">
+      <span class="stars">★★★★★</span>
+      Based on 2 Google Reviews<br>
+      <span style="color:rgba(255,255,255,0.4);font-size:0.78rem;margin-top:4px;display:block;">Chinna Gandhi Bomma Centre, Nuzividu</span>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Best mobiles — if the mobile is not there they will bring it in 4 days. Best mobiles I have never seen like this!</p>
+      <p class="review-author">Bunnu Bunnu</p>
+      <p class="review-date">4 years ago · Google Review</p>
+    </div>
+    <div class="review-card fade-up">
+      <div class="review-quote">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">Super shop with great products and excellent service. Highly recommended for anyone in Nuzividu!</p>
+      <p class="review-author">Shafheeq Shafhee</p>
+      <p class="review-date">5 years ago · Google Review</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-header fade-up">
+    <p class="section-eyebrow">Find Us</p>
+    <h2 class="section-title">Visit Our <em>Store</em></h2>
+  </div>
+  <div class="contact-layout">
+    <div class="contact-info fade-up">
+      <div class="info-item">
+        <div class="info-icon">📞</div>
+        <div>
+          <p class="info-label">Phone</p>
+          <p class="info-value"><a href="tel:08978422629">089784 22629</a></p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <p class="info-label">Address</p>
+          <p class="info-value">Chinna Gandhi Bomma Centre,<br>Nuzividu, Andhra Pradesh 521201</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🗺️</div>
+        <div>
+          <p class="info-label">Plus Code</p>
+          <p class="info-value">QRQX+3GQ, Nuzividu</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">⭐</div>
+        <div>
+          <p class="info-label">Google Rating</p>
+          <p class="info-value">5.0 / 5.0 — Perfect Score</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📦</div>
+        <div>
+          <p class="info-label">Special Orders</p>
+          <p class="info-value">Any mobile sourced within 4 days on request</p>
+        </div>
+      </div>
+    </div>
+    <div class="fade-up">
+      <div class="map-placeholder">
+        <span class="map-icon">📍</span>
+        <p class="map-text">City Times & Mobiles</p>
+        <p class="map-address">Chinna Gandhi Bomma Centre<br>Nuzividu, Andhra Pradesh 521201<br>Plus Code: QRQX+3GQ</p>
+        <a href="https://maps.google.com/?q=City+Times+Mobiles+Nuzividu+Andhra+Pradesh" target="_blank" class="map-btn">Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <p class="en">City Times & Mobiles</p>
+    <p class="te">సిటీ టైమ్స్ & మొబైల్</p>
+  </div>
+  <p class="footer-copy">Chinna Gandhi Bomma Centre, Nuzividu, AP 521201</p>
+  <p class="footer-phone">📞 089784 22629</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
